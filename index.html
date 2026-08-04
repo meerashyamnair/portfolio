@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meera S Nair | Computer Science Student &amp; Full-Stack Developer</title>
+  <meta name="description"
+    content="Portfolio of Meera S Nair — Computer Science student building AI-assisted applications, database-driven platforms, and full-stack web systems.">
+  <meta name="keywords"
+    content="portfolio, full stack developer, computer science student, python, java, php, ai integration, ui ux">
+  <meta name="author" content="Meera S Nair">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="Meera Shyam Nair | Computer Science Student & Full-Stack Developer">
+  <meta property="og:description"
+    content="Building AI-assisted applications and full-stack systems — from food safety prediction to academic platforms.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%230B0E1A%22/><circle cx=%2250%22 cy=%2250%22 r=%2220%22 fill=%22%237C6FFF%22/></svg>">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loading-screen" aria-hidden="true">
+    <div class="loader-graph">
+      <svg viewBox="0 0 120 120" class="loader-svg">
+        <circle class="loader-node" cx="60" cy="20" r="6"></circle>
+        <circle class="loader-node" cx="20" cy="70" r="6"></circle>
+        <circle class="loader-node" cx="100" cy="70" r="6"></circle>
+        <circle class="loader-node" cx="60" cy="100" r="6"></circle>
+        <line class="loader-edge" x1="60" y1="20" x2="20" y2="70"></line>
+        <line class="loader-edge" x1="60" y1="20" x2="100" y2="70"></line>
+        <line class="loader-edge" x1="20" y1="70" x2="60" y2="100"></line>
+        <line class="loader-edge" x1="100" y1="70" x2="60" y2="100"></line>
+        <line class="loader-edge" x1="20" y1="70" x2="100" y2="70"></line>
+      </svg>
+    </div>
+    <p class="loader-text">Compiling portfolio<span class="loader-dots">...</span></p>
+  </div>
+
+  <!-- Cursor glow (decorative, hidden from AT) -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Animated network background (decorative) -->
+  <canvas id="networkCanvas" aria-hidden="true"></canvas>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="#home" class="logo" aria-label="Meera S Nair, home">
+        <span class="logo-bracket">&lt;</span>M<span class="logo-slash">/</span>N<span class="logo-bracket">&gt;</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#timeline" class="nav-link">Journey</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#portfolio" class="nav-link">Projects</a></li>
+        <li><a href="#certificates" class="nav-link">Certificates</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode" aria-pressed="false">
+          <i class="fa-solid fa-sun theme-icon theme-icon-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon theme-icon theme-icon-moon" aria-hidden="true"></i>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero" aria-label="Introduction">
+      <div class="hero-container">
+        <div class="hero-text reveal-up">
+          <p class="eyebrow"><span class="eyebrow-node"></span>Node 01 — Introduction</p>
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Meera Shyam Nair</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            I build <span class="typing-text" id="typingText"></span><span class="typing-cursor">|</span>
+          </h2>
+          <p class="hero-desc">
+            Second-year Computer Science student at Saintgits College of Engineering, building
+            AI-assisted applications, database-driven platforms, and full-stack systems that
+            solve real problems in education, food safety, and team productivity.
+          </p>
+          <div class="hero-buttons">
+            <a href="assets/resume/resume.pdf" class="btn btn-primary ripple" download aria-label="Download CV as PDF">
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download CV
+            </a>
+            <a href="#portfolio" class="btn btn-outline ripple">
+              <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> View Projects
+            </a>
+          </div>
+          <ul class="social-icons" aria-label="Social media links">
+            <li><a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+            <li><a href="https://linkedin.com/in/meerashyamnair" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile"><i
+                  class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+            <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram profile"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+            <li><a href="mailto:meerasn.csb2428@saintgits.org" aria-label="Send an email"><i
+                  class="fa-solid fa-envelope" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+
+        <div class="hero-image reveal-up" style="--delay:.15s">
+          <div class="orbit-ring orbit-ring-1" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring-2" aria-hidden="true"></div>
+          <div class="profile-frame" id="heroProfileFrame" role="button" tabindex="0" aria-label="Open profile card modal" title="Click to view profile card">
+            <img src="meera.jpg" alt="Portrait of Meera S Nair" class="profile-img" id="heroProfileImg" loading="lazy" width="380"
+              height="380">
+            <div class="profile-hover-hint">
+              <i class="fa-solid fa-address-card" aria-hidden="true"></i>
+              <span>View Profile</span>
+            </div>
+          </div>
+          <span class="floating-chip chip-1" aria-hidden="true"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="floating-chip chip-2" aria-hidden="true"><i class="fa-solid fa-brain"></i> ML</span>
+          <span class="floating-chip chip-3" aria-hidden="true"><i class="fa-brands fa-react"></i> React</span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section id="about" class="section about" aria-labelledby="about-heading">
+      <div class="container">
+        <p class="eyebrow reveal-up"><span class="eyebrow-node"></span>Node 02 — About</p>
+        <h2 id="about-heading" class="section-title reveal-up">The person behind the code</h2>
+
+        <div class="about-grid">
+          <div class="about-text reveal-up">
+            <p>
+              I'm a second-year Computer Science student at Saintgits College of Engineering
+              (CGPA 9.3/10.0), with a strong foundation in Python, Java, and full-stack web
+              development. I like building software that actually gets used — AI-assisted
+              applications, database-driven platforms, and multi-user systems that solve real
+              problems rather than just demonstrate a technique.
+            </p>
+            <p>
+              My work spans education, food safety, and team productivity: from an
+              <strong> AI-based food shelf life predictor</strong> to an
+              <strong> academic curriculum navigator</strong> with a built-in AI assistant. I care
+              about human-centered UX as much as backend architecture — a system is only as good
+              as the person who has to sit in front of it every day.
+            </p>
+            <div class="about-info-grid">
+              <p><span class="info-label">Location</span>Kottayam, Kerala, India</p>
+              <p><span class="info-label">Focus</span>AI-Assisted Full-Stack Development</p>
+              <p><span class="info-label">Education</span>B.Tech, Computer Science (CGPA 9.3)</p>
+              <p><span class="info-label">Availability</span>Open to internships</p>
+            </div>
+            <a href="#contact" class="btn btn-primary ripple">Let's Talk <i class="fa-solid fa-arrow-right"
+                aria-hidden="true"></i></a>
+          </div>
+
+          <div class="about-visual reveal-up" style="--delay:.15s">
+            <div class="border-glow-wrapper animated"
+              style="--bg-glow-radius: 32px; --bg-border-radius: 20px; --bg-glow-colors: #c084fc, #f472b6, #38bdf8;">
+              <div class="border-glow-effect" aria-hidden="true"></div>
+              <div class="border-glow-content">
+                <div class="glass-card about-card">
+                  <i class="fa-solid fa-diagram-project about-card-icon" aria-hidden="true"></i>
+                  <h3>Systems Thinker</h3>
+                  <p>I design pipelines end-to-end — ingestion, processing, and output — so every piece stays
+                    maintainable.</p>
+                </div>
+              </div>
+            </div>
+            <div class="border-glow-wrapper animated about-card-offset"
+              style="--delay:.1s; --bg-glow-radius: 32px; --bg-border-radius: 20px; --bg-glow-colors: #7c6fff, #4cd6e8, #e85cc7;">
+              <div class="border-glow-effect" aria-hidden="true"></div>
+              <div class="border-glow-content">
+                <div class="glass-card about-card">
+                  <i class="fa-solid fa-chart-line about-card-icon" aria-hidden="true"></i>
+                  <h3>Human-Centered</h3>
+                  <p>Accessibility-first workflows that adapt to the user, rather than imposing rigid structure.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TIMELINE ===================== -->
+    <section id="timeline" class="section timeline-section" aria-labelledby="timeline-heading">
+      <div class="container">
+        <p class="eyebrow reveal-up"><span class="eyebrow-node"></span>Node 03 — Journey</p>
+        <h2 id="timeline-heading" class="section-title reveal-up">Education &amp; experience</h2>
+
+        <div class="timeline" role="list">
+          <div class="timeline-item reveal-up" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-content">
+              <span class="timeline-date">2024 — 2028</span>
+              <h3>B.Tech, Computer Science and Engineering</h3>
+              <p class="timeline-org">Saintgits College of Engineering (Autonomous), Kerala — CGPA 9.3/10.0</p>
+              <p>Coursework in Data Structures &amp; Algorithms, DBMS, OOP, Computer Organization, and Discrete
+                Mathematics.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-content">
+              <span class="timeline-date">Jun 2025 — Present</span>
+              <h3>Media Team Member</h3>
+              <p class="timeline-org">TEDxSaintgits, Saintgits College of Engineering</p>
+              <p>Produce promotional posters, short-form videos, and social assets with a cross-functional media team,
+                driving event outreach and brand consistency.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-content">
+              <span class="timeline-date">Dec 2025 — Jan 2026</span>
+              <h3>Intern</h3>
+              <p class="timeline-org">BVData Solutions, Kottayam, Kerala (On-site)</p>
+              <p>Applied Python to data handling and scripting tasks, and gained exposure to code review, version
+                management, and SDLC practices in a real team environment.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item reveal-up" role="listitem">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="glass-card timeline-content">
+              <span class="timeline-date">2022 — 2024</span>
+              <h3>Higher Secondary Education, Biology Science</h3>
+              <p class="timeline-org">NSS Higher Secondary School, Kidangoor, Kerala — 98.3%</p>
+              <p>Built the analytical foundation that carried over into a systems-oriented computer science degree.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section id="skills" class="section skills-section" aria-labelledby="skills-heading">
+      <div class="container">
+        <p class="eyebrow reveal-up"><span class="eyebrow-node"></span>Node 04 — Skills</p>
+        <h2 id="skills-heading" class="section-title reveal-up">Technical proficiency</h2>
+
+        <div class="skills-grid">
+          <div class="skill-bars reveal-up">
+            <div class="skill-bar">
+              <div class="skill-bar-label"><span>Python</span><span class="skill-percent">88%</span></div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="88" role="progressbar" aria-valuenow="88" aria-valuemin="0"
+                  aria-valuemax="100" aria-label="Python proficiency"></div>
+              </div>
+              <div class="skill-projects-drawer">
+                <div class="skill-drawer-title"><i class="fa-solid fa-diagram-project"></i> Projects Built</div>
+                <ul class="skill-project-list">
+                  <li><strong>AI Food Shelf Life Predictor</strong> — Predictive modeling using pH, temperature &
+                    humidity.</li>
+                  <li><strong>BVData Solutions Scripting</strong> — Python data pipelines & version control automation.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar-label"><span>Java</span><span class="skill-percent">82%</span></div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="82" role="progressbar" aria-valuenow="82" aria-valuemin="0"
+                  aria-valuemax="100" aria-label="Java proficiency"></div>
+              </div>
+              <div class="skill-projects-drawer">
+                <div class="skill-drawer-title"><i class="fa-solid fa-diagram-project"></i> Projects Built</div>
+                <ul class="skill-project-list">
+                  <li><strong>ADHD Assistive Productivity App</strong> — Cognitive support app with adaptive AI
+                    assistant.</li>
+                  <li><strong>Collaborative Workload Tracker</strong> — Multi-user real-time task balancing system.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar-label"><span>SQL / Database Design</span><span class="skill-percent">80%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="80" role="progressbar" aria-valuenow="80" aria-valuemin="0"
+                  aria-valuemax="100" aria-label="SQL and database design proficiency"></div>
+              </div>
+              <div class="skill-projects-drawer">
+                <div class="skill-drawer-title"><i class="fa-solid fa-diagram-project"></i> Projects Built</div>
+                <ul class="skill-project-list">
+                  <li><strong>Academic Curriculum Navigator</strong> — Relational DB platform for exploring program
+                    schemas.</li>
+                  <li><strong>Smart Bus Ticket Booking DB</strong> — Normalized relational schemas & sales analytics.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar-label"><span>HTML / CSS / PHP</span><span class="skill-percent">78%</span></div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="78" role="progressbar" aria-valuenow="78" aria-valuemin="0"
+                  aria-valuemax="100" aria-label="HTML, CSS and PHP proficiency"></div>
+              </div>
+              <div class="skill-projects-drawer">
+                <div class="skill-drawer-title"><i class="fa-solid fa-diagram-project"></i> Projects Built</div>
+                <ul class="skill-project-list">
+                  <li><strong>Smart Bus Booking System</strong> — Full-stack PHP app with dynamic seat selection.</li>
+                  <li><strong>Portfolio Website</strong> — Modern glassmorphism system with custom neon UI.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar-label"><span>AI-Assisted Application Design</span><span
+                  class="skill-percent">75%</span></div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="75" role="progressbar" aria-valuenow="75" aria-valuemin="0"
+                  aria-valuemax="100" aria-label="AI-assisted application design proficiency"></div>
+              </div>
+              <div class="skill-projects-drawer">
+                <div class="skill-drawer-title"><i class="fa-solid fa-diagram-project"></i> Projects Built</div>
+                <ul class="skill-project-list">
+                  <li><strong>Food Shelf Life & Study Assistant</strong> — Predictive ML models & LLM study assistants.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="skill-bar">
+              <div class="skill-bar-label"><span>UI / UX Design (Figma)</span><span class="skill-percent">65%</span>
+              </div>
+              <div class="skill-track">
+                <div class="skill-fill" data-width="65" role="progressbar" aria-valuenow="65" aria-valuemin="0"
+                  aria-valuemax="100" aria-label="UI and UX design proficiency"></div>
+              </div>
+              <div class="skill-projects-drawer">
+                <div class="skill-drawer-title"><i class="fa-solid fa-diagram-project"></i> Projects Built</div>
+                <ul class="skill-project-list">
+                  <li><strong>TEDx Outreach & App Mockups</strong> — High-fidelity UI prototypes & accessible workflows.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-icons-grid reveal-up" style="--delay:.15s" aria-label="Technologies used">
+            <div class="tech-icon" title="Python">
+              <i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> Python Projects</div>
+                <div class="tech-icon-projects-list">Food Shelf Life Predictor & Data Automation Pipelines</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="Java">
+              <i class="fa-brands fa-java" aria-hidden="true"></i><span>Java</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> Java Projects</div>
+                <div class="tech-icon-projects-list">ADHD Assistive Productivity App & Workload Tracker</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="PHP">
+              <i class="fa-brands fa-php" aria-hidden="true"></i><span>PHP</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> PHP Projects</div>
+                <div class="tech-icon-projects-list">Smart Bus Ticket Booking & Management System</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="HTML5">
+              <i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML5</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> HTML5 Projects</div>
+                <div class="tech-icon-projects-list">Curriculum Navigator & Full Portfolio Web Interfaces</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="CSS3">
+              <i class="fa-brands fa-css3-alt" aria-hidden="true"></i><span>CSS3</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> CSS3 Projects</div>
+                <div class="tech-icon-projects-list">Constellation Glassmorphism Design System & Neon Themes</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="Git">
+              <i class="fa-brands fa-git-alt" aria-hidden="true"></i><span>Git</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> Git Workflows</div>
+                <div class="tech-icon-projects-list">Branching, Version Management & Multi-User Collaboration</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> Repositories</div>
+                <div class="tech-icon-projects-list">Open Source Projects, Academic Codebases & Documentation</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="Database">
+              <i class="fa-solid fa-database" aria-hidden="true"></i><span>SQL</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> SQL Systems</div>
+                <div class="tech-icon-projects-list">Curriculum Navigator DB & Bus Ticket Booking Engine</div>
+              </div>
+            </div>
+            <div class="tech-icon" title="Figma">
+              <i class="fa-brands fa-figma" aria-hidden="true"></i><span>Figma</span>
+              <div class="tech-icon-projects">
+                <div class="tech-icon-projects-title"><i class="fa-solid fa-code"></i> UI Design</div>
+                <div class="tech-icon-projects-list">TEDx Outreach Assets, Wireframes & App UI Prototypes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SERVICES ===================== -->
+    <section id="services" class="section services-section" aria-labelledby="services-heading">
+      <div class="container">
+        <p class="eyebrow reveal-up"><span class="eyebrow-node"></span>Node 05 — Services</p>
+        <h2 id="services-heading" class="section-title reveal-up">What I can build for you</h2>
+
+        <div class="services-grid">
+          <div class="glass-card service-card reveal-up">
+            <div class="service-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+            <h3>Full-Stack Web Apps</h3>
+            <p>End-to-end web applications with responsive interfaces, admin dashboards, and relational databases.</p>
+          </div>
+          <div class="glass-card service-card reveal-up" style="--delay:.1s">
+            <div class="service-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
+            <h3>AI-Assisted Applications</h3>
+            <p>Predictive logic and AI integrations layered into practical tools — from shelf-life prediction to study
+              assistants.</p>
+          </div>
+          <div class="glass-card service-card reveal-up" style="--delay:.2s">
+            <div class="service-icon"><i class="fa-solid fa-object-group" aria-hidden="true"></i></div>
+            <h3>UI/UX Design</h3>
+            <p>Interfaces designed around the person using them — accessible, human-centered, and clean.</p>
+          </div>
+          <div class="glass-card service-card reveal-up" style="--delay:.3s">
+            <div class="service-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+            <h3>Database-Driven Platforms</h3>
+            <p>Normalized schema design and optimized SQL queries powering multi-user, data-heavy systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PORTFOLIO / PROJECTS ===================== -->
+    <section id="portfolio" class="section portfolio-section" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <p class="eyebrow reveal-up"><span class="eyebrow-node"></span>Node 06 — Projects</p>
+        <h2 id="portfolio-heading" class="section-title reveal-up">Selected work</h2>
+
+        <div class="filter-bar reveal-up" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="ai" role="tab" aria-selected="false">AI-Assisted</button>
+          <button class="filter-btn" data-filter="web" role="tab" aria-selected="false">Web Apps</button>
+          <button class="filter-btn" data-filter="java" role="tab" aria-selected="false">Java Systems</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolioGrid">
+          <article class="project-card reveal-up" data-category="java ai">
+            <div class="project-img-wrap">
+              <img src="adhd.jpg" alt="Screenshot for ADHD Assistive Productivity Application" loading="lazy"
+                width="600" height="400">
+              <div class="project-overlay">
+                <a href="#" class="icon-btn" aria-label="View live demo"><i
+                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                  aria-label="View source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>ADHD Assistive Productivity Application</h3>
+              <p>Java-based cognitive support app with adaptive reminders, habit tracking, and an AI-powered study
+                assistant for personalized learning pathways. <em>Ongoing.</em></p>
+              <div class="project-tags"><span>Java</span><span>AI Integration</span><span>UX-Driven Design</span></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-category="ai">
+            <div class="project-img-wrap">
+              <img src="food.jpg" alt="Screenshot for AI-Based Food Shelf Life Prediction System" loading="lazy"
+                width="600" height="400">
+              <div class="project-overlay">
+                <a href="#" class="icon-btn" aria-label="View live demo"><i
+                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                  aria-label="View source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>AI-Based Food Shelf Life Prediction System</h3>
+              <p>Predicts food shelf life from temperature, pH, humidity, and category via a modular ingestion → model →
+                recommendation pipeline.</p>
+              <div class="project-tags"><span>Python</span><span>Predictive Modeling</span><span>Food Safety</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-category="java">
+            <div class="project-img-wrap">
+              <img src="work.jpg" alt="Screenshot for Collaborative Project Management and Workload Tracker"
+                loading="lazy" width="600" height="400">
+              <div class="project-overlay">
+                <a href="#" class="icon-btn" aria-label="View live demo"><i
+                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                  aria-label="View source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Collaborative Project Management &amp; Workload Tracker</h3>
+              <p>Multi-user Java app that distributes tasks, balances workload, and tracks contributions and status in
+                real time.</p>
+              <div class="project-tags"><span>Java</span><span>Multi-User Systems</span><span>Real-Time Tracking</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-category="web ai">
+            <div class="project-img-wrap">
+              <img src="academic.jpg" alt="Screenshot for AI-Powered Academic Curriculum Navigator" loading="lazy"
+                width="600" height="400">
+              <div class="project-overlay">
+                <a href="#" class="icon-btn" aria-label="View live demo"><i
+                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                  aria-label="View source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>AI-Powered Academic Curriculum Navigator</h3>
+              <p>Database-driven platform for exploring curricula by institution, program, and semester, with an AI
+                assistant for course summaries and queries.</p>
+              <div class="project-tags"><span>DBMS</span><span>SQL</span><span>AI Integration</span></div>
+            </div>
+          </article>
+
+          <article class="project-card reveal-up" data-category="web">
+            <div class="project-img-wrap">
+              <img src="bus.jpg" alt="Screenshot for Smart Bus Ticket Booking and Management System" loading="lazy"
+                width="600" height="400">
+              <div class="project-overlay">
+                <a href="#" class="icon-btn" aria-label="View live demo"><i
+                    class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer" class="icon-btn"
+                  aria-label="View source code on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Smart Bus Ticket Booking &amp; Management System</h3>
+              <p>Full-featured booking platform with dynamic seat selection, route filtering, and an admin dashboard for
+                sales and route performance.</p>
+              <div class="project-tags"><span>HTML</span><span>CSS</span><span>PHP</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CERTIFICATES ===================== -->
+    <section id="certificates" class="section certificates-section" aria-labelledby="certificates-heading">
+      <div class="container">
+        <p class="eyebrow reveal-up"><span class="eyebrow-node"></span>Node 07 — Certificates</p>
+        <h2 id="certificates-heading" class="section-title reveal-up">Certifications</h2>
+
+        <div class="certificates-grid">
+          <div class="glass-card certificate-card reveal-up">
+            <i class="fa-solid fa-award cert-icon" aria-hidden="true"></i>
+            <h3>Career Essentials in Generative AI</h3>
+            <p class="cert-issuer">Microsoft &amp; LinkedIn</p>
+          </div>
+          <div class="glass-card certificate-card reveal-up" style="--delay:.1s">
+            <i class="fa-solid fa-award cert-icon" aria-hidden="true"></i>
+            <h3>Responsible AI: Applying AI Principles</h3>
+            <p class="cert-issuer">Google Cloud</p>
+          </div>
+          <div class="glass-card certificate-card reveal-up" style="--delay:.2s">
+            <i class="fa-solid fa-award cert-icon" aria-hidden="true"></i>
+            <h3>Streamlining Work with Microsoft Copilot</h3>
+            <p class="cert-issuer">Microsoft</p>
+          </div>
+          <div class="glass-card certificate-card reveal-up" style="--delay:.3s">
+            <i class="fa-solid fa-award cert-icon" aria-hidden="true"></i>
+            <h3>Ethics in the Age of Generative AI</h3>
+            <p class="cert-issuer">LinkedIn Learning</p>
+          </div>
+        </div>
+        <p class="cert-more reveal-up">+ 4 more certifications in Generative AI &amp; Microsoft 365 Copilot — see full
+          list on the <a href="assets/resume/resume.pdf" download>résumé</a>.</p>
+      </div>
+    </section>
+
+    <!-- ===================== STATISTICS ===================== -->
+    <section class="section stats-section" aria-label="Career statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item reveal-up">
+            <span class="stat-number" data-target="5">0</span>
+            <p class="stat-label">Projects Built</p>
+          </div>
+          <div class="stat-item reveal-up" style="--delay:.1s">
+            <span class="stat-number" data-target="8">0</span>
+            <p class="stat-label">Certifications</p>
+          </div>
+          <div class="stat-item reveal-up" style="--delay:.2s">
+            <span class="stat-number" data-target="4">0</span>
+            <p class="stat-label">Programming Languages</p>
+          </div>
+          <div class="stat-item reveal-up" style="--delay:.3s">
+            <span class="stat-number" data-target="6">0</span>
+            <p class="stat-label">Tools &amp; Platforms</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <p class="eyebrow reveal-up"><span class="eyebrow-node"></span>Node 08 — Contact</p>
+        <h2 id="contact-heading" class="section-title reveal-up">Let's build something</h2>
+
+        <div class="contact-grid">
+          <form class="glass-card contact-form reveal-up" id="contactForm" novalidate>
+            <h3>Send a message</h3>
+
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your full name" required aria-required="true"
+                aria-describedby="nameError">
+              <span class="form-error" id="nameError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required aria-required="true"
+                aria-describedby="emailError">
+              <span class="form-error" id="emailError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="What's this about?" required
+                aria-required="true" aria-describedby="subjectError">
+              <span class="form-error" id="subjectError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required
+                aria-required="true" aria-describedby="messageError"></textarea>
+              <span class="form-error" id="messageError" role="alert"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary ripple full-width">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send Message
+            </button>
+            <p class="form-success" id="formSuccess" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="contact-side reveal-up" style="--delay:.15s">
+            <div class="glass-card contact-info-card">
+              <h3>Contact information</h3>
+              <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> meerasn.csb2428@saintgits.org</p>
+              <p><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 85903 13923</p>
+              <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kindangoor, Kottayam, Kerala, India</p>
+              <ul class="social-icons">
+                <li><a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+                <li><a href="https://linkedin.com/in/meerashyamnair" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+                <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X profile"><i
+                      class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+                <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram profile"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+              </ul>
+            </div>
+            <div class="map-embed glass-card">
+              <iframe title="Location map placeholder"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125743.6!2d76.33!3d9.99!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwNTknMzYuMCJOIDc2wrAxOSc0OC4wIkU!5e0!3m2!1sen!2sin!4v0000000000000"
+                width="100%" height="260" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <a href="#home" class="logo footer-logo" aria-label="Meera S Nair, home">
+        <span class="logo-bracket">&lt;</span>M<span class="logo-slash">/</span>N<span class="logo-bracket">&gt;</span>
+      </a>
+      <p class="footer-tagline">Building intelligent systems, one commit at a time.</p>
+
+      <ul class="social-icons footer-socials" aria-label="Social media links">
+        <li><a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
+        <li><a href="https://linkedin.com/in/meerashyamnair" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
+        <li><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X profile"><i
+              class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></li>
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile"><i
+              class="fa-brands fa-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="mailto:meerasn.csb2428@saintgits.org" aria-label="Send an email"><i class="fa-solid fa-envelope"
+              aria-hidden="true"></i></a></li>
+      </ul>
+
+      <p class="footer-copy">&copy; <span id="currentYear"></span> Meera S Nair. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top ripple" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ===================== PROFILE CARD MODAL ===================== -->
+  <div class="profile-modal-overlay" id="profileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profileModalName">
+    <div class="profile-modal-backdrop" id="profileModalBackdrop"></div>
+    <div class="profile-modal-card" id="profileModalCard">
+      <button class="profile-modal-close" id="profileModalClose" aria-label="Close profile modal">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+
+      <div class="modal-header-banner">
+        <div class="modal-status-pill">
+          <span class="status-dot"></span>
+          <span>Available for work</span>
+        </div>
+      </div>
+
+      <div class="modal-avatar-container">
+        <img src="meera.jpg" alt="Meera Avatar" class="modal-avatar-img">
+        <span class="modal-verified-badge" title="Verified Profile"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+      </div>
+
+      <div class="modal-body-content">
+        <h3 class="modal-name" id="profileModalName">Meera</h3>
+        <p class="modal-role">UI/UX Designer &amp; Frontend Developer</p>
+        <p class="modal-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kerala, India</p>
+
+        <p class="modal-bio">
+          Passionate designer and developer creating beautiful, accessible, and responsive digital experiences.
+        </p>
+
+        <div class="modal-info-list">
+          <a href="mailto:meera@example.com" class="modal-info-item">
+            <div class="info-icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+            <div class="info-details">
+              <span class="info-label">Email</span>
+              <span class="info-value">meera@example.com</span>
+            </div>
+          </a>
+          <a href="tel:+919876543210" class="modal-info-item">
+            <div class="info-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+            <div class="info-details">
+              <span class="info-label">Phone</span>
+              <span class="info-value">+91 98765 43210</span>
+            </div>
+          </a>
+          <a href="https://www.meera.dev" target="_blank" rel="noopener noreferrer" class="modal-info-item">
+            <div class="info-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+            <div class="info-details">
+              <span class="info-label">Website</span>
+              <span class="info-value">www.meera.dev</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="modal-skills-group">
+          <span class="modal-group-title">Skills</span>
+          <div class="modal-skills-tags">
+            <span class="modal-skill-chip"><i class="fa-brands fa-figma" aria-hidden="true"></i> Figma</span>
+            <span class="modal-skill-chip"><i class="fa-brands fa-react" aria-hidden="true"></i> React</span>
+            <span class="modal-skill-chip"><i class="fa-brands fa-js" aria-hidden="true"></i> JavaScript</span>
+            <span class="modal-skill-chip"><i class="fa-solid fa-code" aria-hidden="true"></i> Tailwind CSS</span>
+            <span class="modal-skill-chip"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i> UI Design</span>
+          </div>
+        </div>
+
+        <div class="modal-social-group">
+          <span class="modal-group-title">Social Links</span>
+          <div class="modal-social-links">
+            <a href="https://github.com/meerashyamnair" target="_blank" rel="noopener noreferrer" class="modal-social-btn" aria-label="GitHub">
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/meerashyamnair" target="_blank" rel="noopener noreferrer" class="modal-social-btn" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="modal-social-btn" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

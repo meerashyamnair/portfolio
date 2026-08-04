@@ -1,0 +1,77 @@
+/* ==========================================================================
+   BORDER GLOW COMPONENT STYLESHEET
+   Supports animated multi-color gradients, mouse hover effects, and light/dark theme adaptation.
+   ========================================================================== */
+
+.border-glow-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent;
+  isolation: isolate;
+}
+
+/* Background Soft Glow Aura */
+.border-glow-effect {
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--bg-border-radius, 24px) + 2px);
+  background: linear-gradient(135deg, var(--bg-gradient-colors, #c084fc, #f472b6, #38bdf8));
+  opacity: calc(0.35 * var(--bg-glow-intensity, 1));
+  filter: blur(var(--bg-glow-radius, 32px));
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Sharp Gradient Border Frame */
+.border-glow-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: calc(var(--bg-border-radius, 24px) + 1.5px);
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--bg-gradient-colors, #c084fc, #f472b6, #38bdf8));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+  transition: opacity 0.3s ease;
+}
+
+/* Hover Enhancements */
+.border-glow-wrapper:hover .border-glow-effect {
+  opacity: calc(0.85 * var(--bg-glow-intensity, 1));
+  filter: blur(calc(var(--bg-glow-radius, 32px) * 1.25));
+}
+
+.border-glow-wrapper:hover::before {
+  opacity: 1;
+}
+
+/* Optional Pulse Animation */
+.border-glow-wrapper.animated .border-glow-effect {
+  animation: borderGlowPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlowPulse {
+  0% {
+    filter: blur(var(--bg-glow-radius, 32px));
+    opacity: calc(0.35 * var(--bg-glow-intensity, 1));
+  }
+  100% {
+    filter: blur(calc(var(--bg-glow-radius, 32px) * 1.35));
+    opacity: calc(0.85 * var(--bg-glow-intensity, 1));
+  }
+}
+
+/* Inner Content Slot */
+.border-glow-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  border-radius: inherit;
+}
